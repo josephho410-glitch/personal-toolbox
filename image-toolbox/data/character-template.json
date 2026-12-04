@@ -1,0 +1,44 @@
+{
+  "搜尋標籤 Search Tags": {
+    "小說名稱": ""
+  },
+  "01｜Basic Appearance 基礎外觀": {
+    "Character ID（角色編號）": "",
+    "Gender Appearance（性別外觀）": "",
+    "Apparent Age（外觀年齡）": "",
+    "Ethnic Appearance（族裔外觀，選填）": ""
+  },
+  "02｜Body Structure 身體結構": {
+    "Height（身高）": "",
+    "Skeletal Frame & Body Type（骨架與整體體型）": "",
+    "Torso Proportions（肩、胸、腰、臀比例）": "",
+    "Limb Proportions（四肢及頭身比例）": "",
+    "Muscularity & Body Fat（肌肉與脂肪分布）": ""
+  },
+  "03｜Face & Facial Features 臉型與五官": {
+    "Face Shape & Proportions（臉型與臉部比例）": "",
+    "Facial Contours（顴骨、下顎與下巴）": "",
+    "Eyebrows（眉形與濃淡）": "",
+    "Eyes（眼型、眼皮、眼距與虹膜顏色）": "",
+    "Nose（鼻樑、鼻尖與鼻翼）": "",
+    "Lips（唇形、厚度與嘴部寬度）": ""
+  },
+  "04｜Skin Characteristics 皮膚特徵": {
+    "Skin Tone & Undertone（膚色與底色）": "",
+    "Skin Texture（皮膚質感）": ""
+  },
+  "05｜Hair Characteristics 毛髮特徵": {
+    "Hair Style & Length（髮型、髮長與分線）": "",
+    "Hair Color & Texture（髮色與髮質）": ""
+  },
+  "06｜Signature Features 獨特辨識特徵": {
+    "Identity Anchors（核心辨識特徵，如痣、疤痕、雀斑、自然不對稱）": ""
+  },
+  "07｜Costume & Grooming 服裝與造型": {
+    "Costume（服裝與鞋子）": "",
+    "Grooming & Accessories（妝容、鬍鬚與配件）": ""
+  },
+  "08｜Identity Reference 身份參考": {
+    "Reference Asset ID（角色母圖或參考素材編號）": ""
+  }
+}
