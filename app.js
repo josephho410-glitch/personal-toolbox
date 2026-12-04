@@ -1,9 +1,10 @@
 import { UNIT_GROUPS, convertUnit, dateDifference, discount, textStats, combineDecibels, parseDecibels, generatePassword } from './core.mjs';
 
 const ICONS = {
-  unit: '↔', date: '▦', discount: '%', text: '≡', noise: '◉', password: '✳'
+  unit: '↔', date: '▦', discount: '%', text: '≡', noise: '◉', password: '✳', prompts: '≡'
 };
 const TOOLS = [
+  { id:'prompts', title:'AI 提示詞工具箱', subtitle:'姿勢、服裝、雙語與收藏', tone:'purple', category:'創作' },
   { id:'unit', title:'單位換算', subtitle:'長度、重量、面積、溫度', tone:'purple', category:'計算' },
   { id:'date', title:'日期計算', subtitle:'相隔天數、倒數與日程', tone:'blue', category:'生活' },
   { id:'discount', title:'折扣計算', subtitle:'價格、折扣、實付金額', tone:'orange', category:'生活' },
@@ -39,6 +40,7 @@ function activateNav(nav) {
 function openTool(id) {
   const tool=TOOLS.find(t=>t.id===id);
   if(!tool)return;
+  if(id==='prompts'){state.recent=[id,...state.recent.filter(v=>v!==id)].slice(0,6);save();location.href='./prompt-toolbox/';return;}
   state.tool=id;
   state.recent=[id,...state.recent.filter(v=>v!==id)].slice(0,6);
   save();render();
@@ -71,7 +73,7 @@ function renderHome() {
   }
   const isSaved=state.nav==='saved';
   const featured=state.recent[0]&&TOOLS.find(t=>t.id===state.recent[0]);
-  main.innerHTML=`<section class="hero"><div class="eyebrow">YOUR EVERYDAY SHORTCUTS</div><h1>${isSaved?'我的<span>收藏</span>':'常用的工具，<br><span>一點就開。</span>'}</h1><p>${isSaved?'把常用工具加入收藏，讓它們更容易找到。':'六個實用小工具，手機上直接計算與處理。<br>不需要帳號、不需要額外伺服器。'}</p>${!isSaved?'<div class="hero-note">● 可離線操作　·　無需上傳資料</div>':''}</section><div class="search-wrap"><input class="search" id="searchInput" type="search" value="" placeholder="搜尋工具，例如日期、分貝…" aria-label="搜尋工具" autocomplete="off"></div><div class="section-head"><h2>${isSaved?'已收藏工具':'全部工具'}</h2><span id="matchCount">${list.length} 項</span></div><div class="tool-grid" id="toolGrid"></div>${featured&&!isSaved?`<div class="footer-small">最近使用：${featured.title}</div>`:''}`;
+  main.innerHTML=`<section class="hero"><div class="eyebrow">YOUR EVERYDAY SHORTCUTS</div><h1>${isSaved?'我的<span>收藏</span>':'常用的工具，<br><span>一點就開。</span>'}</h1><p>${isSaved?'把常用工具加入收藏，讓它們更容易找到。':'七個實用小工具，手機上直接計算與處理。<br>不需要帳號、不需要額外伺服器。'}</p>${!isSaved?'<div class="hero-note">● 可離線操作　·　無需上傳資料</div>':''}</section><div class="search-wrap"><input class="search" id="searchInput" type="search" value="" placeholder="搜尋工具，例如日期、分貝…" aria-label="搜尋工具" autocomplete="off"></div><div class="section-head"><h2>${isSaved?'已收藏工具':'全部工具'}</h2><span id="matchCount">${list.length} 項</span></div><div class="tool-grid" id="toolGrid"></div>${featured&&!isSaved?`<div class="footer-small">最近使用：${featured.title}</div>`:''}`;
   const input=document.getElementById('searchInput');input.value=state.query;
   const grid=document.getElementById('toolGrid');
   function draw() {
