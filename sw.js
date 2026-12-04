@@ -1,4 +1,4 @@
-const CACHE = 'personal-toolbox-v6-image-toolbox';
+const CACHE = 'personal-toolbox-v7-character-composer';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './core.mjs', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './prompt-toolbox/', './prompt-toolbox/index.html', './prompt-toolbox/manifest.webmanifest', './prompt-toolbox/data/part-01.json', './prompt-toolbox/data/part-02.json', './prompt-toolbox/data/part-03.json', './prompt-toolbox/data/part-04.json', './prompt-toolbox/data/part-05.json', './image-toolbox/', './image-toolbox/index.html', './image-toolbox/manifest.webmanifest', './image-toolbox/data/character-template.json', './image-toolbox/data/environment.json'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
